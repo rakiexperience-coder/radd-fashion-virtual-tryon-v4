@@ -1,0 +1,145 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+*/
+
+body {
+  background-color: #fff; /* Light gray background */
+  color: #2a2a2a; /* Dark text color */
+}
+
+/* Animation for gentle fade-in of components */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* Animation for the main canvas image to zoom into focus */
+@keyframes zoom-in {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-zoom-in {
+  animation: zoom-in 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Animation for the wardrobe sheet to slide up from the bottom */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Custom scrollbar for a more integrated look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db; /* Light gray scrollbar */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af; /* Darker gray on hover */
+}
+
+@media (max-width: 768px) {
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  main, .app-container, .canvas-container {
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    transform: scale(0.9);
+    transform-origin: top center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  canvas {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    object-fit: contain;
+  }
+}
+
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  html, body {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-container {
+    transform: none;
+  }
+
+  .app-container, .canvas-container {
+    width: 100%;
+    height: calc(var(--app-safe-height, 100vh) - 20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  canvas {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+  }
+
+  .wardrobe, .upload-section, .chat-section {
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+}
+
+/* Android Chrome dynamic viewport correction */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  @supports (-webkit-touch-callout: none) {
+    html, body {
+      height: -webkit-fill-available;
+    }
+    .canvas-container {
+      height: -webkit-fill-available;
+    }
+  }
+}
